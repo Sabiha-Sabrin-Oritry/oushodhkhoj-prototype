@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OushodhKhoj 2.0 – Frontend Prototype</title>
+<style>
+:root{--ink:#17211c;--mut:#5d6b63;--bg:#f2f4ee;--card:#fff;--line:#d9ded3;--pine:#1f6f4a;--pinel:#dcefe3;--blue:#1e4fa3;--bluel:#dde8fa;--amb:#8a5a00;--ambl:#fdeec7;--red:#a32626;--redl:#fbe0e0;--gry:#4b5563;--gryl:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#cfd6c8;color:var(--ink);display:flex;justify-content:center;line-height:1.45}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+header{background:var(--pine);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:1.1rem;font-weight:700;flex:1}
+.back{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer;padding:2px 8px}
+.demo{background:var(--ambl);color:var(--amb);font-size:.8rem;padding:8px 16px;border-bottom:1px solid #ecd596}
+main{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+.s[hidden]{display:none}
+h2{font-size:1.35rem;line-height:1.2}
+p.sub{color:var(--mut);font-size:.92rem}
+input{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--pine);border-radius:10px;background:#fff}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;padding:13px 16px;border:2px solid var(--pine);background:var(--pine);color:#fff;font-weight:600;width:100%}
+button.alt{background:#fff;color:var(--pine)}
+button.bad{background:#fff;color:var(--red);border-color:var(--red)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.85rem;padding:7px 11px;border-radius:999px;width:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card[role=button]{cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row b{font-size:1rem}
+.mut{color:var(--mut);font-size:.85rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:6px}
+.t-pc{background:var(--pinel);color:var(--pine)}
+.t-fv{background:var(--bluel);color:var(--blue)}
+.t-nr{background:var(--ambl);color:var(--amb)}
+.t-un{background:var(--redl);color:var(--red)}
+.t-rq{background:var(--gryl);color:var(--gry)}
+.parse{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.9rem}
+.parse dt{color:var(--mut)}
+.note{font-size:.82rem;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+.big{font-size:2.6rem;font-weight:800;color:var(--pine);font-variant-numeric:tabular-nums;text-align:center}
+.legend{display:grid;gap:6px;font-size:.85rem}
+.legend div{display:flex;gap:8px;align-items:center}
+.who{display:flex;gap:6px;padding:0 16px 10px;background:var(--pine)}
+.who button{padding:7px 10px;font-size:.82rem;background:transparent;border-color:#ffffff88;color:#fff}
+.who button.on{background:#fff;color:var(--pine)}
+footer{padding:14px 16px;font-size:.78rem;color:var(--mut);text-align:center}
+@media(min-width:431px){.app{margin:20px 0;min-height:0;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0003}}
+@media(prefers-reduced-motion:no-preference){.s{animation:in .2s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><button class="back" id="back" aria-label="Back" onclick="go('home')" hidden>←</button><h1>ঔষধখোঁজ · OushodhKhoj</h1></header>
+<div class="who" role="group" aria-label="Demo view">
+<button class="on" id="vp" onclick="go('home')">Patient view</button>
+<button id="vh" onclick="go('pharm')">Pharmacist view</button>
+</div>
+<div class="demo">Prototype with made-up sample data. No real pharmacies, no live stock.</div>
+<main>
+
+<section class="s" id="home">
+<h2>Is your medicine in stock nearby?</h2>
+<p class="sub">Type the medicine in Bangla or English. We show licensed pharmacies and when each one was last checked.</p>
+<input id="q" value="" placeholder="e.g. Napa 500 tablet kothay pabo?" aria-label="Medicine search">
+<div class="chips"><button class="chip" onclick="q.value='Napa 500 tablet kothay pabo?'">Napa 500 tablet kothay pabo?</button><button class="chip" onclick="q.value='নাপা ৫০০ ট্যাবলেট'">নাপা ৫০০ ট্যাবলেট</button></div>
+<button onclick="go('results')">Search nearby pharmacies</button>
+<button class="alt" onclick="go('assist')">📞 No data pack? Search by phone call</button>
+<div class="card"><b>What the labels mean</b>
+<div class="legend">
+<div><span class="tag t-pc">Pharmacist confirmed</span> pharmacist told us directly</div>
+<div><span class="tag t-fv">Field verified</span> our auditor saw it on the shelf</div>
+<div><span class="tag t-nr">Needs recheck</span> too old to trust</div>
+</div></div>
+</section>
+
+<section class="s" id="results" hidden>
+<h2>Napa 500 mg tablet</h2>
+<div class="card">
+<b>We understood your search as</b>
+<dl class="parse"><dt>Medicine</dt><dd>Napa</dd><dt>Strength</dt><dd>500 mg</dd><dt>Form</dt><dd>Tablet</dd></dl>
+<p class="note">Not right? Change it. We never swap in another medicine for you.</p>
+<button class="alt" style="padding:9px">Yes, this is correct</button>
+</div>
+<p class="mut">3 licensed pharmacies, nearest first</p>
+<div class="card" role="button" tabindex="0" onclick="openP('a')" onkeydown="if(event.key==='Enter')openP('a')">
+<div class="row"><b>Sample Pharmacy A</b><span class="mut">0.8 km</span></div>
+<span class="tag t-pc" style="align-self:flex-start">Pharmacist confirmed</span>
+<span class="mut">Confirmed 5 Dec, 4:10 PM · Open until 11:00 PM</span></div>
+<div class="card" role="button" tabindex="0" onclick="openP('b')" onkeydown="if(event.key==='Enter')openP('b')">
+<div class="row"><b>Sample Pharmacy B</b><span class="mut">1.6 km</span></div>
+<span class="tag t-fv" style="align-self:flex-start">Field verified</span>
+<span class="mut">Checked 4 Dec, 6:15 PM · Open until 9:30 PM</span></div>
+<div class="card" role="button" tabindex="0" onclick="openP('c')" onkeydown="if(event.key==='Enter')openP('c')">
+<div class="row"><b>Sample Pharmacy C</b><span class="mut">2.9 km</span></div>
+<span class="tag t-nr" style="align-self:flex-start">Needs recheck</span>
+<span class="mut">Last confirmed 2 Dec · Call before you go</span></div>
+<p class="note">Stock can change after a check. Call the pharmacy if the trip is long.</p>
+</section>
+
+<section class="s" id="detail" hidden>
+<h2 id="dn"></h2>
+<div class="card">
+<span id="dt" class="tag" style="align-self:flex-start"></span>
+<span id="dd" class="mut"></span>
+<span class="mut">Licence: DGDA retail licence on file (sample)</span>
+</div>
+<div class="card"><b>Napa 500 mg tablet</b><span class="mut" id="dq"></span></div>
+<button id="hold" onclick="go('wait')">Ask pharmacist to hold for 15 minutes</button>
+<button class="alt" onclick="go('results')">Back to results</button>
+<p class="note">Checking stock does not prove a medicine is genuine or safe. Prescription medicines need a valid prescription.</p>
+</section>
+
+<section class="s" id="wait" hidden>
+<h2>Waiting for pharmacist acceptance</h2>
+<div class="card"><span class="tag t-rq" style="align-self:flex-start">Reservation requested</span>
+<p>Your request was sent to Sample Pharmacy A. <b>The medicine is not held yet.</b> A hold starts only when the pharmacist accepts.</p></div>
+<button class="alt" onclick="go('pharm')">Demo: see this as the pharmacist →</button>
+</section>
+
+<section class="s" id="pharm" hidden>
+<h2>Pharmacist view</h2>
+<p class="sub">Sample Pharmacy A · takes about 15 seconds</p>
+<div class="card"><b>New hold request</b>
+<span>Napa 500 mg tablet · 1 strip</span><span class="mut">Patient wants to come within 15 minutes</span>
+<button onclick="go('done')">Accept hold</button>
+<button class="bad" onclick="go('results')">Reject: not in stock</button></div>
+<div class="card"><b>Update stock</b>
+<span class="mut">Napa 500 mg tablet</span>
+<div class="chips"><button class="chip">In stock</button><button class="chip">Running low</button><button class="chip">Out of stock</button></div>
+<span class="mut" style="margin-top:6px">Closing time tonight</span>
+<div class="chips"><button class="chip">9:00 PM</button><button class="chip">10:00 PM</button><button class="chip">11:00 PM</button></div></div>
+</section>
+
+<section class="s" id="done" hidden>
+<h2>Reservation confirmed</h2>
+<div class="card"><span class="tag t-pc" style="align-self:flex-start">Reservation confirmed</span>
+<p>Sample Pharmacy A is holding 1 strip of Napa 500 mg tablet for you.</p>
+<div class="big" id="cd">15:00</div><p class="mut" style="text-align:center">Come before the timer ends.</p></div>
+<button class="alt" onclick="go('home')">Start a new search</button>
+</section>
+
+<section class="s" id="assist" hidden>
+<h2>Search by phone call</h2>
+<p class="sub">For basic phones or no internet. A call-line operator checks the same verified list and tells you the nearest pharmacy and when it was last checked.</p>
+<div class="card"><b>Call-line number</b><span class="big" style="font-size:1.6rem">[number to be set]</span><span class="mut">Planned feature. Shown here so the flow is clear.</span></div>
+<button class="alt" onclick="go('home')">Back</button>
+</section>
+
+</main>
+<footer>Aethermind 2026 · Medical &amp; Healthcare · SDG Target 3.8<br>Round 1 static mockup. Replace with the built product after Dec 11.</footer>
+</div>
+<script>
+var S=[].slice.call(document.querySelectorAll('.s')),t;
+var P={a:['Sample Pharmacy A','t-pc','Pharmacist confirmed','Confirmed 5 Dec, 4:10 PM · Open until 11:00 PM','Several strips reported'],
+b:['Sample Pharmacy B','t-fv','Field verified','Checked 4 Dec, 6:15 PM · Open until 9:30 PM','A few strips seen on the shelf'],
+c:['Sample Pharmacy C','t-nr','Needs recheck','Last confirmed 2 Dec · Open until 8:00 PM','Not confirmed lately. Please call first.']};
+function go(id){S.forEach(function(s){s.hidden=s.id!==id});
+document.getElementById('back').hidden=(id==='home'||id==='pharm');
+document.getElementById('vp').className=id==='pharm'?'':'on';
+document.getElementById('vh').className=id==='pharm'?'on':'';
+window.scrollTo(0,0);clearInterval(t);if(id==='done')tick();}
+function openP(k){var p=P[k];dn.textContent=p[0];dt.className='tag '+p[1];dt.textContent=p[2];dd.textContent=p[3];dq.textContent=p[4];
+hold.hidden=(k==='c');go('detail');}
+function tick(){var s=900;function d(){cd.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+d();t=setInterval(function(){if(--s<=0)clearInterval(t);d()},1000);}
+go('home');
+</script>
+</body>
+</html>
