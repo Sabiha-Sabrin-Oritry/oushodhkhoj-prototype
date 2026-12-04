@@ -17,8 +17,7 @@ There is no backend, database, API or AI/ML code. All data on screen is made up.
 5. A phone-call search option for users without a data pack
 
 ## Live prototype
-
-Add your GitHub Pages link here: `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`
+ https://sabiha-sabrin-oritry.github.io/oushodhkhoj-prototype/
 
 ## Tools and AI use
 
